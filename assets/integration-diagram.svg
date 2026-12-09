@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300"
+     font-family="-apple-system, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif">
+  <title>整合架構示意圖</title>
+  <desc>硬體裝置與軟體系統分別位於左右兩側，中間由整合層負責通訊與資料轉換，自動化流程串接於軟體系統之後。</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0f4c5c"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="760" height="300" fill="#ffffff"/>
+
+  <!-- 硬體裝置 -->
+  <rect x="24" y="90" width="190" height="110" rx="8" fill="#f3f6f8" stroke="#0f4c5c" stroke-width="2"/>
+  <text x="119" y="139" text-anchor="middle" font-size="21" font-weight="700" fill="#11161a">硬體裝置</text>
+  <text x="119" y="168" text-anchor="middle" font-size="16" fill="#3d474f">感測器・控制器</text>
+
+  <!-- 箭頭 1 -->
+  <line x1="218" y1="145" x2="280" y2="145" stroke="#0f4c5c" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 整合層 -->
+  <rect x="285" y="90" width="190" height="110" rx="8" fill="#e7eff2" stroke="#0f4c5c" stroke-width="3"/>
+  <text x="380" y="139" text-anchor="middle" font-size="21" font-weight="700" fill="#11161a">整合層</text>
+  <text x="380" y="168" text-anchor="middle" font-size="16" fill="#3d474f">通訊・資料轉換</text>
+
+  <!-- 箭頭 2 -->
+  <line x1="479" y1="145" x2="541" y2="145" stroke="#0f4c5c" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 軟體系統 -->
+  <rect x="546" y="90" width="190" height="110" rx="8" fill="#f3f6f8" stroke="#0f4c5c" stroke-width="2"/>
+  <text x="641" y="139" text-anchor="middle" font-size="21" font-weight="700" fill="#11161a">軟體系統</text>
+  <text x="641" y="168" text-anchor="middle" font-size="16" fill="#3d474f">介面・資料儲存</text>
+
+  <!-- 虛線連結 -->
+  <line x1="380" y1="200" x2="380" y2="232" stroke="#4e5860" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="641" y1="200" x2="641" y2="232" stroke="#4e5860" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- 自動化流程 -->
+  <rect x="285" y="232" width="451" height="52" rx="8" fill="#ffffff" stroke="#4e5860" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="510" y="265" text-anchor="middle" font-size="18" fill="#11161a">自動化流程：排程、批次處理與執行紀錄</text>
+</svg>

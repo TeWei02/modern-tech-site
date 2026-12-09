@@ -1,43 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300"
-     font-family="-apple-system, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif">
-  <title>整合架構示意圖</title>
-  <desc>硬體裝置與軟體系統分別位於左右兩側，中間由整合層負責通訊與資料轉換，自動化流程串接於軟體系統之後。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-labelledby="diagramTitle diagramDesc" focusable="false">
+  <title id="diagramTitle">摩登科技的軟硬整合架構示意圖</title>
+  <desc id="diagramDesc">由上而下分為三層：上層是現場設備與既有系統等資料來源；中層是摩登科技負責的整合層，包含通訊協定對接、資料格式轉換與流程自動化；下層是資料沉澱與管理層。箭頭表示資料自設備與系統流入整合層，再沉澱為可運用的資料與自動化流程。</desc>
 
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#0f4c5c"/>
+    <linearGradient id="midFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6fd8e8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#6fd8e8" stop-opacity="0.05"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#7fa6b3"/>
     </marker>
   </defs>
 
-  <!-- 背景 -->
-  <rect x="0" y="0" width="760" height="300" fill="#ffffff"/>
+  <!-- 層別標籤 -->
+  <text x="40" y="30" fill="#9fb0ba" font-size="14" letter-spacing="3">資料來源</text>
+  <text x="40" y="150" fill="#6fd8e8" font-size="14" letter-spacing="3">整合層</text>
+  <text x="40" y="290" fill="#9fb0ba" font-size="14" letter-spacing="3">沉澱與應用</text>
 
-  <!-- 硬體裝置 -->
-  <rect x="24" y="90" width="190" height="110" rx="8" fill="#f3f6f8" stroke="#0f4c5c" stroke-width="2"/>
-  <text x="119" y="139" text-anchor="middle" font-size="21" font-weight="700" fill="#11161a">硬體裝置</text>
-  <text x="119" y="168" text-anchor="middle" font-size="16" fill="#3d474f">感測器・控制器</text>
+  <!-- 上層：資料來源 -->
+  <g fill="#131e24" stroke="#3b606c" stroke-width="1.5">
+    <rect x="150" y="52" width="200" height="76" rx="12"/>
+    <rect x="378" y="52" width="200" height="76" rx="12"/>
+    <rect x="606" y="52" width="200" height="76" rx="12"/>
+  </g>
+  <g fill="#eef3f5" font-size="17" text-anchor="middle" font-weight="600">
+    <text x="250" y="88">現場設備</text>
+    <text x="478" y="88">既有系統</text>
+    <text x="706" y="88">人員操作</text>
+  </g>
+  <g fill="#bcc9d1" font-size="13" text-anchor="middle">
+    <text x="250" y="112">機台與感測器</text>
+    <text x="478" y="112">管理與帳務資料</text>
+    <text x="706" y="112">例行作業流程</text>
+  </g>
 
-  <!-- 箭頭 1 -->
-  <line x1="218" y1="145" x2="280" y2="145" stroke="#0f4c5c" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- 連接箭頭：上 → 中 -->
+  <g stroke="#7fa6b3" stroke-width="1.6" marker-end="url(#arrow)" fill="none">
+    <line x1="250" y1="128" x2="250" y2="176"/>
+    <line x1="478" y1="128" x2="478" y2="176"/>
+    <line x1="706" y1="128" x2="706" y2="176"/>
+  </g>
 
-  <!-- 整合層 -->
-  <rect x="285" y="90" width="190" height="110" rx="8" fill="#e7eff2" stroke="#0f4c5c" stroke-width="3"/>
-  <text x="380" y="139" text-anchor="middle" font-size="21" font-weight="700" fill="#11161a">整合層</text>
-  <text x="380" y="168" text-anchor="middle" font-size="16" fill="#3d474f">通訊・資料轉換</text>
+  <!-- 中層：整合層 -->
+  <rect x="150" y="176" width="656" height="86" rx="16" fill="url(#midFill)" stroke="#6fd8e8" stroke-width="1.6"/>
+  <text x="478" y="208" fill="#eef3f5" font-size="15" letter-spacing="4" text-anchor="middle" font-weight="600">軟硬整合・流程自動化</text>
+  <g fill="#9ff0fb" font-size="13" text-anchor="middle">
+    <text x="286" y="238">通訊協定對接</text>
+    <text x="478" y="238">資料格式轉換</text>
+    <text x="670" y="238">流程與報表自動化</text>
+  </g>
+  <g stroke="#3f6470" stroke-width="1.2">
+    <line x1="378" y1="220" x2="378" y2="250"/>
+    <line x1="578" y1="220" x2="578" y2="250"/>
+  </g>
 
-  <!-- 箭頭 2 -->
-  <line x1="479" y1="145" x2="541" y2="145" stroke="#0f4c5c" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- 連接箭頭：中 → 下 -->
+  <g stroke="#7fa6b3" stroke-width="1.6" marker-end="url(#arrow)" fill="none">
+    <line x1="290" y1="262" x2="290" y2="306"/>
+    <line x1="478" y1="262" x2="478" y2="306"/>
+    <line x1="666" y1="262" x2="666" y2="306"/>
+  </g>
 
-  <!-- 軟體系統 -->
-  <rect x="546" y="90" width="190" height="110" rx="8" fill="#f3f6f8" stroke="#0f4c5c" stroke-width="2"/>
-  <text x="641" y="139" text-anchor="middle" font-size="21" font-weight="700" fill="#11161a">軟體系統</text>
-  <text x="641" y="168" text-anchor="middle" font-size="16" fill="#3d474f">介面・資料儲存</text>
-
-  <!-- 虛線連結 -->
-  <line x1="380" y1="200" x2="380" y2="232" stroke="#4e5860" stroke-width="2" stroke-dasharray="6 5"/>
-  <line x1="641" y1="200" x2="641" y2="232" stroke="#4e5860" stroke-width="2" stroke-dasharray="6 5"/>
-
-  <!-- 自動化流程 -->
-  <rect x="285" y="232" width="451" height="52" rx="8" fill="#ffffff" stroke="#4e5860" stroke-width="2" stroke-dasharray="7 6"/>
-  <text x="510" y="265" text-anchor="middle" font-size="18" fill="#11161a">自動化流程：排程、批次處理與執行紀錄</text>
+  <!-- 下層：沉澱與應用 -->
+  <g fill="#131e24" stroke="#3b606c" stroke-width="1.5">
+    <rect x="150" y="308" width="220" height="70" rx="12"/>
+    <rect x="396" y="308" width="164" height="70" rx="12"/>
+    <rect x="586" y="308" width="220" height="70" rx="12"/>
+  </g>
+  <g fill="#eef3f5" font-size="16" text-anchor="middle" font-weight="600">
+    <text x="260" y="338">設備與環境數據</text>
+    <text x="478" y="338">營運資料</text>
+    <text x="696" y="338">可追蹤的自動化流程</text>
+  </g>
+  <g fill="#bcc9d1" font-size="13" text-anchor="middle">
+    <text x="260" y="360">狀態、能耗、異常</text>
+    <text x="478" y="360">統一彙整</text>
+    <text x="696" y="360">降低人工與錯誤</text>
+  </g>
 </svg>

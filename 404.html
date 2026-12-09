@@ -6,72 +6,151 @@
 <title>找不到頁面（404）｜摩登科技 Modern Tech</title>
 <meta name="description" content="您所尋找的頁面不存在，請回到摩登科技首頁或直接與我們聯絡。">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0f4c5c">
+<meta name="theme-color" content="#0b1116">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<!-- 404 頁面採內嵌樣式：GitHub Pages 於任意路徑回應 404.html，
+     相對路徑的 style.css 在多層網址下會失效，故本頁樣式自帶、不依賴外部檔案。 -->
+<style>
+  :root {
+    --void:#070b0e; --dark:#0b1116; --dark-2:#101a20; --dark-3:#16232b;
+    --line-dark:#263840; --line-dark-soft:#1b2a31;
+    --text-dark:#eef3f5; --text-dark-2:#bcc9d1; --text-dark-3:#9fb0ba;
+    --teal:#6fd8e8; --teal-deep:#0d4f5e; --ring-dark:#9ff0fb; --ring-light:#0d4f5e;
+  }
+  *,*::before,*::after { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    background:
+      radial-gradient(75% 90% at 88% 4%, rgba(111,216,232,.16), transparent 60%),
+      radial-gradient(70% 80% at 2% 96%, rgba(13,79,94,.5), transparent 62%),
+      linear-gradient(180deg,#0a1116,#070b0e);
+    color: var(--text-dark); --ring: var(--ring-dark);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC",
+                 "Hiragino Sans TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    font-size: 1.0625rem; line-height: 1.85; letter-spacing: .012em;
+  }
+  h1 { font-size: clamp(1.9rem, 1.4rem + 2.6vw, 2.9rem); line-height: 1.2; margin: 0 0 .6em; color: #fff; }
+  p { margin: 0 0 1.1em; }
+  a { color: var(--teal); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+  a:hover { color: #d4f8ff; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
+  .skip-link {
+    position: fixed; top: .75rem; left: 1rem; z-index: 10;
+    padding: .8rem 1.4rem; border-radius: 999px;
+    background: var(--teal); color: #062028; font-weight: 700; text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus, .skip-link:focus-visible { transform: translateY(0); outline-color: #fff; color: #062028; }
+  .shell { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+  .topbar { border-bottom: 1px solid rgba(255,255,255,.08); }
+  .topbar .shell { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; padding-block: .85rem; }
+  .brand { display: inline-flex; align-items: center; gap: .7rem; margin-right: auto; text-decoration: none; color: var(--text-dark); }
+  .brand-mark { flex: none; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .brand-name { font-size: 1.125rem; font-weight: 700; letter-spacing: .1em; }
+  .brand-en { font-size: .8125rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-dark-3); }
+  .nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    color: #d3dee4; font-size: 1rem; letter-spacing: .06em; text-decoration: none;
+  }
+  .nav a:hover { color: #fff; text-decoration: underline; }
+  main { flex: 1; display: flex; align-items: center; padding-block: clamp(3rem, 8vw, 6rem); }
+  .card {
+    position: relative; max-width: 46rem; padding: clamp(1.75rem, 4vw, 2.75rem);
+    border: 1px solid var(--line-dark); border-radius: 24px;
+    background: linear-gradient(158deg, rgba(22,35,43,.94), rgba(10,16,21,.97));
+    box-shadow: 0 30px 70px -34px rgba(0,0,0,.9);
+  }
+  .code {
+    margin: 0 0 .4rem; font-size: clamp(3rem, 2rem + 6vw, 5.25rem); line-height: 1;
+    font-weight: 700; letter-spacing: .06em; color: transparent;
+    background: linear-gradient(120deg, #6fd8e8, #2c8fa3);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  .lead { color: var(--text-dark-2); max-width: 34em; }
+  .actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.9rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 52px; padding: .7rem 1.7rem; border-radius: 999px;
+    font-size: 1.0625rem; font-weight: 700; letter-spacing: .04em; text-decoration: none;
+    transition: transform .3s cubic-bezier(.22,.68,.24,1), background-color .3s, color .3s, border-color .3s;
+  }
+  .btn-primary { background: var(--teal); color: #062028; box-shadow: 0 12px 30px -14px rgba(111,216,232,.75); }
+  .btn-primary:hover { background: #8ee6f3; color: #04222a; transform: translateY(-2px); }
+  .btn-ghost { border: 1px solid rgba(255,255,255,.28); color: var(--text-dark); background: rgba(255,255,255,.03); }
+  .btn-ghost:hover { border-color: var(--teal); color: #fff; background: rgba(111,216,232,.1); transform: translateY(-2px); }
+  .contact { margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--line-dark-soft); }
+  .contact h2 { font-size: .9375rem; letter-spacing: .24em; color: var(--teal); margin: 0 0 .9rem; font-weight: 600; }
+  .contact p { margin: 0 0 .5rem; font-size: 1rem; color: var(--text-dark-2); }
+  .contact a { color: var(--text-dark); font-weight: 600; }
+  .contact a:hover { color: #d4f8ff; }
+  footer { border-top: 1px solid var(--line-dark-soft); padding-block: 1.75rem; color: var(--text-dark-2); font-size: .9375rem; }
+  footer p { margin: 0 0 .3rem; }
+  @media (max-width: 36rem) {
+    .actions .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .btn:hover { transform: none; }
+  }
+</style>
 </head>
 <body>
 
 <a class="skip-link" href="#main">跳至主要內容</a>
 
-<header class="site-header">
-  <div class="container header-inner">
+<header class="topbar">
+  <div class="shell">
     <a class="brand" href="index.html">
-      <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
-        <rect x="0" y="0" width="40" height="40" rx="9" fill="#0f4c5c"></rect>
-        <path d="M10 28V13l10 9 10-9v15" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+      <svg class="brand-mark" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" focusable="false">
+        <rect x="0.5" y="0.5" width="43" height="43" rx="11" fill="#0f2028" stroke="#2c4a55"></rect>
+        <path d="M11 30V15l11 9.5L33 15v15" fill="none" stroke="#6fd8e8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
       </svg>
       <span class="brand-text">
         <span class="brand-name">摩登科技</span>
         <span class="brand-en">Modern Tech</span>
       </span>
     </a>
-
-    <nav class="site-nav" aria-label="主要導覽">
+    <nav class="nav" aria-label="主要導覽">
       <ul>
-        <li><a href="index.html#about">關於我們</a></li>
-        <li><a href="index.html#capabilities">核心能力</a></li>
+        <li><a href="index.html#about">關於</a></li>
+        <li><a href="index.html#capabilities">能力</a></li>
         <li><a href="index.html#company">公司資訊</a></li>
-        <li><a href="index.html#contact">聯絡方式</a></li>
+        <li><a href="index.html#contact">聯絡</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main id="main" tabindex="-1" class="error-page">
-  <div class="container">
-    <p class="error-code" aria-hidden="true">404</p>
-    <h1>找不到這個頁面</h1>
-    <p class="lead">
-      您點選的連結可能已經變更，或是網址輸入有誤。
-      您可以回到首頁瀏覽，或直接與我們聯絡。
-    </p>
-    <ul class="hero-actions">
-      <li><a class="btn btn-primary" href="index.html">回到首頁</a></li>
-      <li><a class="btn btn-ghost" href="index.html#contact">聯絡我們</a></li>
-    </ul>
+<main id="main" tabindex="-1">
+  <div class="shell">
+    <div class="card">
+      <p class="code" aria-hidden="true">404</p>
+      <h1>找不到這個頁面</h1>
+      <p class="lead">
+        您點選的連結可能已經變更，或是網址輸入有誤。
+        您可以回到首頁瀏覽，或直接與我們聯絡。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">回到首頁</a>
+        <a class="btn btn-ghost" href="index.html#contact">聯絡我們</a>
+      </div>
 
-    <section class="section" aria-labelledby="contact-404">
-      <h2 id="contact-404" class="section-title">直接聯絡</h2>
-      <ul class="contact-list">
-        <li>
-          <span class="contact-label">電子郵件</span>
-          <a href="mailto:tewei.ko18@gmail.com">tewei.ko18@gmail.com</a>
-        </li>
-        <li>
-          <span class="contact-label">電話</span>
-          <a href="tel:+886981614900">0981614900</a>
-        </li>
-      </ul>
-    </section>
+      <div class="contact">
+        <h2>直接聯絡</h2>
+        <p><a href="mailto:tewei.ko18@gmail.com">tewei.ko18@gmail.com</a></p>
+        <p><a href="tel:+886981614900">0981614900</a></p>
+        <p>台南市永康區永安二街46號</p>
+      </div>
+    </div>
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <p class="footer-brand">摩登科技 Modern Tech</p>
-    <p class="footer-meta">台南市永康區永安二街46號</p>
-    <p class="footer-meta">&copy; 2026 摩登科技. 版權所有。</p>
+<footer>
+  <div class="shell">
+    <p>摩登科技 Modern Tech</p>
+    <p>&copy; 2026 摩登科技. 版權所有。</p>
   </div>
 </footer>
 

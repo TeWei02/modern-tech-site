@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModernReader — A tactile reading surface</title>
+<meta name="description" content="ModernReader is a 64-cell piezoelectric tactile surface that lets you feel the structure of a page. Four configurations, one architecture.">
+<meta property="og:title" content="ModernReader — A tactile reading surface">
+<meta property="og:description" content="64 piezoelectric cells under a matte cover film. Reading gains a sense of place.">
+<meta property="og:image" content="assets/ModernReader_Render_REV3.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070c'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='%2334e0d0'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#05070c; --bg2:#080c13; --panel:#0d141d; --panel2:#111923;
+  --line:#1b2734; --line2:#243240;
+  --ink:#e8eef6; --mid:#a8b6c6; --dim:#6f8092;
+  --cy:#34e0d0; --am:#f0b429;
+  --maxw:1180px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-weight:400; line-height:1.65; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 600px at 78% -8%, rgba(52,224,208,.09), transparent 62%),
+    radial-gradient(700px 500px at 12% 32%, rgba(240,180,41,.05), transparent 60%);
+}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1}
+a{color:inherit; text-decoration:none}
+
+/* nav */
+nav{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:blur(18px) saturate(160%);
+  background:rgba(5,7,12,.78);
+  border-bottom:1px solid var(--line);
+}
+nav .inner{
+  max-width:var(--maxw); margin:0 auto; padding:0 28px;
+  height:66px; display:flex; align-items:center; gap:34px;
+}
+.brand{display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.02em; font-size:16.5px}
+.brand .dot{
+  width:11px; height:11px; border-radius:3px;
+  background:linear-gradient(135deg,var(--cy),#1c9c92);
+  box-shadow:0 0 16px rgba(52,224,208,.65);
+}
+.navlinks{display:flex; gap:26px; margin-left:auto; font-size:13.5px; color:var(--mid)}
+.navlinks a{transition:color .18s}
+.navlinks a:hover{color:var(--cy)}
+.navcta{
+  font-size:13px; font-weight:600; padding:9px 18px; border-radius:8px;
+  border:1px solid rgba(52,224,208,.4); color:var(--cy);
+  transition:background .18s,transform .18s;
+}
+.navcta:hover{background:rgba(52,224,208,.1); transform:translateY(-1px)}
+@media(max-width:880px){.navlinks{display:none}}
+
+/* hero */
+header{padding:104px 0 92px; position:relative}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
+  color:var(--cy); text-transform:uppercase;
+  border:1px solid rgba(52,224,208,.3); border-radius:100px;
+  padding:7px 16px; margin-bottom:30px;
+  background:rgba(52,224,208,.05);
+}
+.eyebrow .pulse{
+  width:7px; height:7px; border-radius:50%; background:var(--am);
+  box-shadow:0 0 0 0 rgba(240,180,41,.6); animation:pulse 2.4s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(240,180,41,.55)}
+  70%{box-shadow:0 0 0 9px rgba(240,180,41,0)}
+  100%{box-shadow:0 0 0 0 rgba(240,180,41,0)}
+}
+h1{
+  font-size:clamp(42px,6.4vw,78px); line-height:1.02; letter-spacing:-.035em;
+  font-weight:800; margin-bottom:26px; max-width:14ch;
+}
+h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--cy) 0%,#7de8dd 45%,var(--am) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.lede{font-size:clamp(16px,1.6vw,19.5px); color:var(--mid); max-width:60ch; line-height:1.7}
+.hero-actions{display:flex; gap:14px; margin-top:40px; flex-wrap:wrap}
+.btn{
+  padding:14px 26px; border-radius:10px; font-size:14.5px; font-weight:600;
+  display:inline-flex; align-items:center; gap:9px; transition:all .2s;
+}
+.btn-p{background:var(--cy); color:#04120f; box-shadow:0 8px 30px rgba(52,224,208,.22)}
+.btn-p:hover{transform:translateY(-2px); box-shadow:0 12px 38px rgba(52,224,208,.34)}
+.btn-g{border:1px solid var(--line2); color:var(--ink)}
+.btn-g:hover{border-color:var(--cy); color:var(--cy)}
+
+.hero-figure{margin-top:76px; position:relative}
+.hero-figure img{
+  width:100%; border-radius:16px; border:1px solid var(--line);
+  display:block; box-shadow:0 40px 90px -30px rgba(0,0,0,.9);
+}
+figcaption{
+  margin-top:14px; font-family:var(--mono); font-size:11.5px;
+  color:var(--dim); letter-spacing:.04em;
+}
+
+/* section scaffolding */
+section{padding:96px 0; position:relative}
+.s-head{margin-bottom:52px; max-width:74ch}
+.s-kicker{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.16em;
+  color:var(--am); text-transform:uppercase; margin-bottom:16px;
+}
+h2{font-size:clamp(28px,3.6vw,42px); line-height:1.14; letter-spacing:-.025em; font-weight:800; margin-bottom:18px}
+.s-sub{color:var(--mid); font-size:16.5px; max-width:66ch}
+
+/* problem */
+.split{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr; gap:38px}}
+.quote{
+  border-left:2px solid var(--cy); padding:6px 0 6px 26px;
+  font-size:19px; line-height:1.62; color:#d3dde9; font-weight:300;
+}
+.quote b{font-weight:600; color:var(--ink)}
+
+/* cards */
+.cards{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.card{
+  background:linear-gradient(170deg,var(--panel) 0%,var(--bg2) 100%);
+  border:1px solid var(--line); border-radius:14px; padding:30px 28px 32px;
+  transition:border-color .22s, transform .22s;
+}
+.card:hover{border-color:rgba(52,224,208,.44); transform:translateY(-3px)}
+.card .num{
+  font-family:var(--mono); font-size:11px; color:var(--cy);
+  letter-spacing:.14em; margin-bottom:18px; display:block;
+}
+.card h3{font-size:19px; font-weight:700; margin-bottom:11px; letter-spacing:-.015em}
+.card p{color:var(--mid); font-size:14.5px; line-height:1.65}
+
+/* code chips */
+.chips{display:flex; flex-wrap:wrap; gap:12px; margin-top:34px}
+.chip{
+  display:flex; align-items:center; gap:11px;
+  border:1px solid var(--line); border-radius:10px; padding:12px 18px;
+  background:var(--panel); font-size:14px;
+}
+.chip .bar{width:4px; height:22px; border-radius:2px}
+.chip span{color:var(--dim); font-size:12.5px; font-family:var(--mono)}
+
+/* matrix */
+.matrix{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+@media(max-width:1020px){.matrix{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.matrix{grid-template-columns:1fr}}
+.sku{
+  border:1px solid var(--line); border-radius:14px; padding:28px 24px 26px;
+  background:var(--bg2); position:relative; transition:all .22s; display:flex; flex-direction:column;
+}
+.sku:hover{border-color:var(--line2); transform:translateY(-3px)}
+.sku.feat{border-color:rgba(52,224,208,.5); background:linear-gradient(175deg,#0c1a1c,#080c13)}
+.sku.feat::after{
+  content:"FLAGSHIP"; position:absolute; top:-9px; left:24px;
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.13em;
+  background:var(--cy); color:#04120f; padding:3px 9px; border-radius:4px; font-weight:600;
+}
+.sku .sku-name{font-size:19px; font-weight:700; letter-spacing:-.015em}
+.sku .sku-code{font-family:var(--mono); font-size:11.5px; color:var(--dim); letter-spacing:.1em; margin-top:5px}
+.sku .sku-price{font-size:30px; font-weight:800; margin:20px 0 4px; letter-spacing:-.03em}
+.sku .sku-price small{font-size:13px; font-weight:500; color:var(--dim); letter-spacing:0}
+.sku ul{list-style:none; margin-top:20px; display:flex; flex-direction:column; gap:9px}
+.sku li{font-size:13.5px; color:var(--mid); padding-left:17px; position:relative}
+.sku li::before{
+  content:""; position:absolute; left:0; top:8px; width:6px; height:6px;
+  border-radius:50%; background:var(--cy); opacity:.65;
+}
+.sku .foot{
+  margin-top:auto; padding-top:20px; font-family:var(--mono); font-size:11px;
+  color:var(--dim); letter-spacing:.06em; border-top:1px solid var(--line);
+}
+
+/* exploded */
+.exploded img{width:100%; border-radius:14px; border:1px solid var(--line); display:block}
+.layers{list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:0 44px; margin-top:44px}
+@media(max-width:760px){.layers{grid-template-columns:1fr}}
+.layers li{
+  display:flex; gap:18px; padding:17px 0; border-bottom:1px solid var(--line);
+  align-items:baseline;
+}
+.layers .idx{
+  font-family:var(--mono); font-size:12px; color:var(--cy);
+  min-width:22px; font-weight:600;
+}
+.layers .ln{font-size:14.5px; font-weight:600; min-width:190px; letter-spacing:-.01em}
+.layers .ls{font-size:13px; color:var(--dim)}
+@media(max-width:520px){.layers .ln{min-width:0}}
+
+/* spec table */
+.spec{width:100%; border-collapse:collapse; font-size:14.5px}
+.spec tr{border-bottom:1px solid var(--line)}
+.spec tr:first-child{border-top:1px solid var(--line)}
+.spec th{
+  text-align:left; font-weight:500; color:var(--dim); padding:15px 20px 15px 0;
+  width:38%; font-size:13.5px;
+}
+.spec td{padding:15px 0; font-family:var(--mono); font-size:13.5px; color:var(--ink)}
+.spec td .u{color:var(--dim); font-size:12px}
+
+/* software */
+.soft img{width:100%; border-radius:14px; border:1px solid var(--line); display:block}
+
+/* stage */
+.stage{
+  border:1px solid var(--line2); border-radius:16px; overflow:hidden;
+  background:linear-gradient(160deg,#0c1319,#070b11);
+}
+.stage-hd{
+  padding:26px 32px; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.stage-hd .tag{
+  font-family:var(--mono); font-size:11px; letter-spacing:.12em;
+  padding:5px 12px; border-radius:100px; font-weight:600;
+  background:rgba(240,180,41,.12); color:var(--am); border:1px solid rgba(240,180,41,.34);
+}
+.stage-hd h3{font-size:18px; font-weight:700; letter-spacing:-.015em}
+.stage-body{display:grid; grid-template-columns:1fr 1fr; gap:0}
+@media(max-width:820px){.stage-body{grid-template-columns:1fr}}
+.stage-col{padding:30px 32px}
+.stage-col + .stage-col{border-left:1px solid var(--line)}
+@media(max-width:820px){.stage-col + .stage-col{border-left:none; border-top:1px solid var(--line)}}
+.stage-col h4{
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; margin-bottom:20px;
+}
+.yes h4{color:var(--cy)}
+.no h4{color:#e0685b}
+.stage-col ul{list-style:none; display:flex; flex-direction:column; gap:13px}
+.stage-col li{font-size:14.5px; color:var(--mid); padding-left:24px; position:relative; line-height:1.6}
+.yes li::before{
+  content:"—"; position:absolute; left:0; color:var(--cy); font-weight:700;
+}
+.no li::before{
+  content:"—"; position:absolute; left:0; color:#e0685b; font-weight:700;
+}
+.stage-note{
+  padding:22px 32px; border-top:1px solid var(--line);
+  font-size:13.5px; color:var(--dim); line-height:1.7;
+}
+
+/* contact */
+.cta-box{
+  border:1px solid rgba(52,224,208,.32); border-radius:18px; padding:64px 56px;
+  background:
+    radial-gradient(600px 320px at 82% 0%, rgba(52,224,208,.11), transparent 60%),
+    linear-gradient(165deg,#0a1316,#060a10);
+  text-align:center;
+}
+@media(max-width:640px){.cta-box{padding:44px 26px}}
+.cta-box h2{margin-bottom:16px}
+.cta-box p{color:var(--mid); max-width:56ch; margin:0 auto 34px; font-size:16px}
+.cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+
+/* footer */
+footer{border-top:1px solid var(--line); padding:52px 0 60px; margin-top:40px}
+.f-top{display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; margin-bottom:38px}
+.f-brand{max-width:34ch}
+.f-brand .brand{margin-bottom:14px}
+.f-brand p{font-size:13.5px; color:var(--dim); line-height:1.7}
+.f-links{display:flex; gap:64px; flex-wrap:wrap}
+.f-col h5{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.14em;
+  color:var(--dim); text-transform:uppercase; margin-bottom:15px; font-weight:600;
+}
+.f-col a{display:block; font-size:13.5px; color:var(--mid); margin-bottom:10px; transition:color .18s}
+.f-col a:hover{color:var(--cy)}
+.f-bot{
+  border-top:1px solid var(--line); padding-top:26px;
+  display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.04em;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <a class="brand" href="#top"><span class="dot"></span>ModernReader</a>
+    <div class="navlinks">
+      <a href="#surface">The Surface</a>
+      <a href="#line">Line-up</a>
+      <a href="#stack">Layer Stack</a>
+      <a href="#spec">Specification</a>
+      <a href="#software">Software</a>
+      <a href="#stage">Programme Status</a>
+    </div>
+    <a class="navcta" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse"></span>REV 3.0 — engineering design</div>
+    <h1>Reading that you can <em>feel</em>.</h1>
+    <p class="lede">
+      ModernReader is a thin tactile surface that sits under a page and pushes back.
+      Sixty-four piezoelectric cells raise and lower on command, so structure, emphasis
+      and progress become something your fingers know rather than something your eyes
+      have to hunt for.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-p" href="#stack">See the layer stack →</a>
+      <a class="btn btn-g" href="#spec">Read the specification</a>
+    </div>
+
+    <figure class="hero-figure">
+      <img src="assets/ModernReader_Render_REV3.png" alt="ModernReader REV 3.0 design render, exploded top view with specification callouts" loading="eager">
+      <figcaption>REV 3.0 — design render · 148 × 124 × 2.00 mm · 310 g target</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section id="surface">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-kicker">01 — The problem</div>
+      <h2>A screen gives you every word and no sense of place.</h2>
+      <p class="s-sub">
+        Sighted readers skim. They use weight, position and margin to decide what matters
+        before they read a single sentence. Flatten a page into a scrolling column and that
+        whole layer of information disappears — which is a cost paid most heavily by readers
+        who are already working harder than everyone else.
+      </p>
+    </div>
+
+    <div class="split">
+      <div class="quote">
+        Reading is not just decoding text. It is <b>navigating a space</b> — knowing how far
+        in you are, how much is left, and where the thing you half-remember was sitting.
+        Remove the space and you remove the map.
+      </div>
+      <div class="cards" style="grid-template-columns:1fr">
+        <div class="card">
+          <span class="num">SURFACE</span>
+          <h3>64 addressable cells</h3>
+          <p>An 8 × 8 grid on a 15 mm pitch. Every cell lifts independently across a 45.3 µm stroke, so a pattern can be a line, a border, a coastline or a bar of progress.</p>
+        </div>
+        <div class="card">
+          <span class="num">CODES</span>
+          <h3>Five named sensations</h3>
+          <p>Confirm, Question, List, Alert and Waypoint. Each is a distinct timed pulse shape, not a buzz of varying strength.</p>
+        </div>
+        <div class="card">
+          <span class="num">FORM</span>
+          <h3>Two millimetres thin</h3>
+          <p>148 × 124 mm, 310 g target. It slips under a page or stands alone on a desk without becoming a second device you have to manage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="line">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-kicker">02 — Line-up</div>
+      <h2>Four configurations, one architecture.</h2>
+      <p class="s-sub">
+        Every model shares the same bill of materials, the same drive electronics and the same
+        host software. What changes is the cell count and the software envelope — which is why
+        the cheapest unit and the most expensive one are the same object at different depths.
+      </p>
+    </div>
+
+    <div class="matrix">
+      <div class="sku">
+        <div class="sku-name">Access</div>
+        <div class="sku-code">MR-AC16</div>
+        <div class="sku-price">$149</div>
+        <ul>
+          <li>4 × 4 = 16 cells</li>
+          <li>Four-quadrant feedback</li>
+          <li>Community and classroom use</li>
+          <li>USB-C, single cable</li>
+        </ul>
+        <div class="foot">ENTRY</div>
+      </div>
+
+      <div class="sku">
+        <div class="sku-name">Forge</div>
+        <div class="sku-code">MR-FG64</div>
+        <div class="sku-price">$249</div>
+        <ul>
+          <li>8 × 8 = 64 cells</li>
+          <li>Full pattern API</li>
+          <li>Open firmware image</li>
+          <li>Developer tooling included</li>
+        </ul>
+        <div class="foot">DEVELOPER</div>
+      </div>
+
+      <div class="sku">
+        <div class="sku-name">Campus</div>
+        <div class="sku-code">MR-CM64</div>
+        <div class="sku-price">$399</div>
+        <ul>
+          <li>8 × 8 = 64 cells</li>
+          <li>Class-set management</li>
+          <li>Institutional warranty</li>
+          <li>Curriculum pattern library</li>
+        </ul>
+        <div class="foot">EDUCATION</div>
+      </div>
+
+      <div class="sku feat">
+        <div class="sku-name">Atlas</div>
+        <div class="sku-code">MR-AT64</div>
+        <div class="sku-price">$1,099</div>
+        <ul>
+          <li>8 × 8 = 64 cells</li>
+          <li>Full research envelope</li>
+          <li>Raw waveform access</li>
+          <li>Instrumented, calibration set</li>
+        </ul>
+        <div class="foot">RESEARCH</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-kicker">03 — Layer stack</div>
+      <h2>Eight layers, 2.00 mm total.</h2>
+      <p class="s-sub">
+        The display sits at the bottom of the stack, not the top. Everything the reader touches
+        is transparent cover film, tactile layer and actuator array — so the surface that shows
+        the page and the surface that moves under the hand are the same surface.
+      </p>
+    </div>
+
+    <figure class="exploded">
+      <img src="assets/ModernReader_Exploded_REV3.png" alt="ModernReader REV 3.0 exploded view showing eight stacked layers" loading="lazy">
+      <figcaption>REV 3.0 — exploded view, 8-layer stack</figcaption>
+    </figure>
+
+    <ul class="layers">
+      <li><span class="idx">1</span><span class="ln">Back shell</span><span class="ls">6061 aluminium, 2.0 mm, bead-blasted</span></li>
+      <li><span class="idx">2</span><span class="ln">Battery + PMIC</span><span class="ls">Li-po 5,000 mAh, USB-C PD in</span></li>
+      <li><span class="idx">3</span><span class="ln">Main board</span><span class="ls">ESP32-S3 · 8 × DRV2700 · 64-ch drive</span></li>
+      <li><span class="idx">4</span><span class="ln">E Ink module</span><span class="ls">10.3 in, 1872 × 1404, 227 ppi</span></li>
+      <li><span class="idx">5</span><span class="ln">Elastic layer</span><span class="ls">Silicone, 0.50 mm, 45 Shore A</span></li>
+      <li><span class="idx">6</span><span class="ln">PZT actuator array</span><span class="ls">64 × PZT-5H bimorph, 14 mm, 25 V</span></li>
+      <li><span class="idx">7</span><span class="ln">Tactile layer</span><span class="ls">PDMS wall array, 15 mm pitch</span></li>
+      <li><span class="idx">8</span><span class="ln">Cover film</span><span class="ls">Anti-glare, 0.25 mm, matte</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="spec">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-kicker">04 — Specification</div>
+      <h2>REV 3.0, in full.</h2>
+      <p class="s-sub">
+        The figures below are the design targets the REV 3.0 stack has been dimensioned against —
+        the numbers the hardware is being built to hit, not numbers taken from a finished unit.
+      </p>
+    </div>
+
+    <table class="spec">
+      <tr><th>Footprint</th><td>148 × 124 × 2.00 <span class="u">mm</span></td></tr>
+      <tr><th>Mass (target)</th><td>310 <span class="u">g</span></td></tr>
+      <tr><th>Actuator grid</th><td>8 × 8 = 64 <span class="u">cells</span></td></tr>
+      <tr><th>Cell size / pitch</th><td>14 / 15 <span class="u">mm</span></td></tr>
+      <tr><th>Actuator</th><td>PZT-5H bimorph, 0.10 <span class="u">mm</span>, L = 14 <span class="u">mm</span></td></tr>
+      <tr><th>Drive voltage</th><td>25 <span class="u">V</span></td></tr>
+      <tr><th>Peak displacement</th><td>45.3 <span class="u">µm</span></td></tr>
+      <tr><th>Resonance</th><td>245 <span class="u">Hz</span></td></tr>
+      <tr><th>Refresh</th><td>100 <span class="u">Hz</span></td></tr>
+      <tr><th>Latency</th><td>16.6 <span class="u">ms</span></td></tr>
+      <tr><th>Power (typ.)</th><td>1.18 <span class="u">W</span></td></tr>
+      <tr><th>Display</th><td>E Ink 10.3 <span class="u">in</span>, 1872 × 1404, 227 ppi</td></tr>
+      <tr><th>Compute</th><td>ESP32-S3, 8 × DRV2700 drivers</td></tr>
+      <tr><th>Host software</th><td>ModernReader Core (desktop)</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="software">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-kicker">05 — Software</div>
+      <h2>The pattern is the product.</h2>
+      <p class="s-sub">
+        ModernReader Core is the desktop host. It holds the pattern library, maps a document to
+        cells, and streams waveforms to the surface. Authors write codes, not voltages: a
+        Confirm is a Confirm wherever it lands on the grid.
+      </p>
+    </div>
+
+    <figure class="soft">
+      <img src="assets/ModernReader_Software_UI.png" alt="ModernReader Core software interface with document pane, tactile code selector and device status" loading="lazy">
+      <figcaption>ModernReader Core — document, tactile code library, live device state</figcaption>
+    </figure>
+
+    <div class="chips">
+      <div class="chip"><span class="bar" style="background:#34e0d0"></span>Confirm <span>single 45 µm pulse</span></div>
+      <div class="chip"><span class="bar" style="background:#f0b429"></span>Question <span>two rising pulses</span></div>
+      <div class="chip"><span class="bar" style="background:#4a8fe0"></span>List <span>rhythmic 4-count</span></div>
+      <div class="chip"><span class="bar" style="background:#e05b5b"></span>Alert <span>sustained buzz</span></div>
+      <div class="chip"><span class="bar" style="background:#c264c9"></span>Waypoint <span>soft double tap</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="stage">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-kicker">06 — Programme status</div>
+      <h2>What exists, and what does not.</h2>
+      <p class="s-sub">
+        ModernReader is at the design stage. One REV 3.0 design exists. It is not a finished
+        machine, and we would rather say so plainly than let a rendering do the talking.
+      </p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-hd">
+        <span class="tag">DESIGN STAGE</span>
+        <h3>REV 3.0 — one design, no assembled unit</h3>
+      </div>
+      <div class="stage-body">
+        <div class="stage-col yes">
+          <h4>What exists today</h4>
+          <ul>
+            <li>One REV 3.0 mechanical design — full layer stack, dimensions and tolerances</li>
+            <li>A complete bill of materials with sourced part numbers</li>
+            <li>Drive and control architecture, 64-channel, characterised on paper</li>
+            <li>ModernReader Core host software and the five-code pattern library</li>
+          </ul>
+        </div>
+        <div class="stage-col no">
+          <h4>What does not exist yet</h4>
+          <ul>
+            <li>No assembled physical unit — not one has been built</li>
+            <li>No bench measurement of displacement, resonance or power</li>
+            <li>No production tooling, no injection moulds, no flex-layer fabrication</li>
+            <li>No independent user trial, and no manufacturing partner under contract</li>
+          </ul>
+        </div>
+      </div>
+      <div class="stage-note">
+        The images on this page are engineering renders generated from the REV 3.0 design data.
+        They illustrate the intended object; they are not photographs of a built unit, and no
+        specification figure above has been confirmed by measurement. Numbers will move once
+        hardware is on a bench — that is the point of building it.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>Building something that has to be felt?</h2>
+      <p>
+        We are looking for education partners, accessibility programmes and research groups
+        who want early access to REV 3.0 hardware as it comes off the bench.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="mailto:tewei.ko18@gmail.com">tewei.ko18@gmail.com</a>
+        <a class="btn btn-g" href="#stack">Review the stack again</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <div class="brand"><span class="dot"></span>ModernReader</div>
+        <p>
+          A tactile reading surface by Modern Tech, Tainan, Taiwan.
+          Hardware for people who read with their hands as much as their eyes.
+        </p>
+      </div>
+      <div class="f-links">
+        <div class="f-col">
+          <h5>Product</h5>
+          <a href="#surface">The Surface</a>
+          <a href="#line">Line-up</a>
+          <a href="#stack">Layer Stack</a>
+          <a href="#spec">Specification</a>
+        </div>
+        <div class="f-col">
+          <h5>Programme</h5>
+          <a href="#software">Software</a>
+          <a href="#stage">Status</a>
+          <a href="#contact">Partnerships</a>
+        </div>
+        <div class="f-col">
+          <h5>Company</h5>
+          <a href="mailto:tewei.ko18@gmail.com">Contact</a>
+          <a href="#">Modern Tech</a>
+        </div>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 MODERN TECH · TAINAN, TAIWAN</span>
+      <span>REV 3.0 · DESIGN STAGE · FIGURES UNMEASURED</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

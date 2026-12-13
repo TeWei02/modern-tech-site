@@ -1,3 +1,11 @@
+<div align="center">
+
+<img src="assets/banner.svg" alt="摩登科技 Modern Tech" width="100%"/>
+
+[中文](README.md) · [English](README.en.md) · [官網](https://modern-tech-4b4g0077-8886s-projects.vercel.app)
+
+</div>
+
 # 摩登科技 Modern Tech — 官方網站（靜態版）
 
 純靜態、零 JavaScript、零外部依賴的單頁官網，可直接託管於 GitHub Pages。

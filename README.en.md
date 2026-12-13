@@ -4,6 +4,23 @@
 
 </div>
 
+## Demo
+
+<div align="center">
+
+<img src="assets/demo.svg" alt="Demo" width="820"/>
+
+</div>
+
+```mermaid
+flowchart LR
+    A[Textbook charts] --> B[Layout parsing]
+    B --> C[Tactile layout]
+    C --> D[Piezoelectric actuation]
+```
+
+
+
 # Modern Tech — Official Website (Static)
 
 Official website of Modern Tech （摩登科技）, a sole proprietorship founded in Tainan, Taiwan on 11 December 2026, working on research and development, information software, product design, and computer peripheral manufacturing.

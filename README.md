@@ -6,6 +6,23 @@
 
 </div>
 
+## 示範 · Demo
+
+<div align="center">
+
+<img src="assets/demo.svg" alt="示範 · Demo" width="820"/>
+
+</div>
+
+```mermaid
+flowchart LR
+    A[教材圖表] --> B[版面解析]
+    B --> C[觸覺版面]
+    C --> D[壓電致動]
+```
+
+
+
 # 摩登科技 Modern Tech — 官方網站（靜態版）
 
 純靜態、零 JavaScript、零外部依賴的單頁官網，可直接託管於 GitHub Pages。
